@@ -373,6 +373,11 @@ Bundle-DocURL:
                             <artifactId>maven-shared-utils</artifactId>
                             <version>3.3.3</version>
                         </dependency>
+                        <dependency>
+                            <groupId>org.apache.commons</groupId>
+                            <artifactId>commons-lang3</artifactId>
+                            <version>3.18.0</version>
+                        </dependency>
                     </dependencies>
                     <configuration>
                         <targetURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</targetURL>
