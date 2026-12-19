@@ -378,6 +378,22 @@ Bundle-DocURL:
                             <artifactId>commons-lang3</artifactId>
                             <version>3.18.0</version>
                         </dependency>
+                        <dependency>
+                            <groupId>com.google.code.findbugs</groupId>
+                            <artifactId>findbugs</artifactId>
+                            <version>3.0.1</version>
+                            <exclusions>
+                                <exclusion>
+                                    <groupId>dom4j</groupId>
+                                    <artifactId>dom4j</artifactId>
+                                </exclusion>
+                            </exclusions>
+                        </dependency>
+                        <dependency>
+                            <groupId>org.dom4j</groupId>
+                            <artifactId>dom4j</artifactId>
+                            <version>2.1.4</version>
+                        </dependency>
                     </dependencies>
                     <configuration>
                         <targetURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</targetURL>
