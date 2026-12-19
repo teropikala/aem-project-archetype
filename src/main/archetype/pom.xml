@@ -430,6 +430,10 @@ Bundle-DocURL:
                                     <groupId>dom4j</groupId>
                                     <artifactId>dom4j</artifactId>
                                 </exclusion>
+                                <exclusion>
+                                    <groupId>com.google.code.findbugs</groupId>
+                                    <artifactId>bcel-findbugs</artifactId>
+                                </exclusion>
                             </exclusions>
                         </dependency>
                         <dependency>
