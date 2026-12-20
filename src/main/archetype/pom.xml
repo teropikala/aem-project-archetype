@@ -1031,6 +1031,12 @@ Bundle-DocURL:
 #end
 
             <!-- Testing -->
+            <!-- Sling and Jackrabbit Vault pull commons-collections4 4.1, which lacks SetUtils.unmodifiableSet used by the AEM mocks -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>4.5.0</version>
+            </dependency>
             <dependency>
                 <groupId>junit</groupId>
                 <artifactId>junit</artifactId>
