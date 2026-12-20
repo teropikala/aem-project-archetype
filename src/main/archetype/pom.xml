@@ -514,81 +514,14 @@ Bundle-DocURL:
                     </dependencies>
                     <extensions>true</extensions>
                 </plugin>
-                <!-- Content Package Plugin -->
+                <!-- Content Package Plugin (wcm.io). Replaces com.day.jcr.vault:content-package-maven-plugin; the
+                     Adobe plugin is no longer used because it brought vulnerable dependencies and needed the pins above. -->
                 <plugin>
-                    <groupId>com.day.jcr.vault</groupId>
-                    <artifactId>content-package-maven-plugin</artifactId>
-                    <version>1.0.6</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>org.codehaus.plexus</groupId>
-                            <artifactId>plexus-utils</artifactId>
-                            <version>3.6.1</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>commons-io</groupId>
-                            <artifactId>commons-io</artifactId>
-                            <version>2.14.0</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.apache.commons</groupId>
-                            <artifactId>commons-compress</artifactId>
-                            <version>1.26.0</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.apache.maven.shared</groupId>
-                            <artifactId>maven-shared-utils</artifactId>
-                            <version>3.3.3</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.apache.commons</groupId>
-                            <artifactId>commons-lang3</artifactId>
-                            <version>3.18.0</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.apache.bcel</groupId>
-                            <artifactId>bcel</artifactId>
-                            <version>6.6.0</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.codehaus.plexus</groupId>
-                            <artifactId>plexus-archiver</artifactId>
-                            <version>4.8.0</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>com.google.code.findbugs</groupId>
-                            <artifactId>findbugs</artifactId>
-                            <version>3.0.1</version>
-                            <exclusions>
-                                <exclusion>
-                                    <groupId>dom4j</groupId>
-                                    <artifactId>dom4j</artifactId>
-                                </exclusion>
-                                <exclusion>
-                                    <groupId>com.google.code.findbugs</groupId>
-                                    <artifactId>bcel-findbugs</artifactId>
-                                </exclusion>
-                            </exclusions>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.dom4j</groupId>
-                            <artifactId>dom4j</artifactId>
-                            <version>2.1.4</version>
-                        </dependency>
-                    <dependency>
-                        <groupId>com.google.guava</groupId>
-                        <artifactId>guava</artifactId>
-                        <version>33.7.2-android</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>org.iq80.snappy</groupId>
-                        <artifactId>snappy</artifactId>
-                        <version>0.5</version>
-                    </dependency>
-                    </dependencies>
+                    <groupId>io.wcm.maven.plugins</groupId>
+                    <artifactId>wcmio-content-package-maven-plugin</artifactId>
+                    <version>2.6.0</version>
                     <configuration>
-                        <targetURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</targetURL>
-                        <failOnError>true</failOnError>
+                        <serviceURL>http://${aem.host}:${aem.port}/crx/packmgr/service</serviceURL>
                         <userId>${vault.user}</userId>
                         <password>${vault.password}</password>
                     </configuration>
@@ -788,8 +721,8 @@ Bundle-DocURL:
                             </executions>
                         </plugin>
                         <plugin>
-                            <groupId>com.day.jcr.vault</groupId>
-                            <artifactId>content-package-maven-plugin</artifactId>
+                            <groupId>io.wcm.maven.plugins</groupId>
+                            <artifactId>wcmio-content-package-maven-plugin</artifactId>
                             <executions>
                                 <execution>
                                     <id>install-package</id>
@@ -797,7 +730,7 @@ Bundle-DocURL:
                                         <goal>install</goal>
                                     </goals>
                                     <configuration>
-                                        <targetURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</targetURL>
+                                        <serviceURL>http://${aem.host}:${aem.port}/crx/packmgr/service</serviceURL>
                                     </configuration>
                                 </execution>
                             </executions>
@@ -828,8 +761,8 @@ Bundle-DocURL:
                             </executions>
                         </plugin>
                         <plugin>
-                            <groupId>com.day.jcr.vault</groupId>
-                            <artifactId>content-package-maven-plugin</artifactId>
+                            <groupId>io.wcm.maven.plugins</groupId>
+                            <artifactId>wcmio-content-package-maven-plugin</artifactId>
                             <executions>
                                 <execution>
                                     <id>install-package-publish</id>
@@ -837,7 +770,7 @@ Bundle-DocURL:
                                         <goal>install</goal>
                                     </goals>
                                     <configuration>
-                                        <targetURL>http://${aem.publish.host}:${aem.publish.port}/crx/packmgr/service.jsp</targetURL>
+                                        <serviceURL>http://${aem.publish.host}:${aem.publish.port}/crx/packmgr/service</serviceURL>
                                     </configuration>
                                 </execution>
                             </executions>
