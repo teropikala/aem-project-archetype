@@ -340,14 +340,13 @@ Bundle-DocURL:
                     <version>${aemanalyser.version}</version>
                     <extensions>true</extensions>
                 </plugin>
-                <!-- Content Package Plugin -->
+                <!-- Content Package Plugin (wcm.io). Replaces com.day.jcr.vault:content-package-maven-plugin. -->
                 <plugin>
-                    <groupId>com.day.jcr.vault</groupId>
-                    <artifactId>content-package-maven-plugin</artifactId>
-                    <version>1.0.6</version>
+                    <groupId>io.wcm.maven.plugins</groupId>
+                    <artifactId>wcmio-content-package-maven-plugin</artifactId>
+                    <version>2.6.0</version>
                     <configuration>
-                        <targetURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</targetURL>
-                        <failOnError>true</failOnError>
+                        <serviceURL>http://${aem.host}:${aem.port}/crx/packmgr/service</serviceURL>
                         <userId>${vault.user}</userId>
                         <password>${vault.password}</password>
                     </configuration>
@@ -547,8 +546,8 @@ Bundle-DocURL:
                             </executions>
                         </plugin>
                         <plugin>
-                            <groupId>com.day.jcr.vault</groupId>
-                            <artifactId>content-package-maven-plugin</artifactId>
+                            <groupId>io.wcm.maven.plugins</groupId>
+                            <artifactId>wcmio-content-package-maven-plugin</artifactId>
                             <executions>
                                 <execution>
                                     <id>install-package</id>
@@ -556,7 +555,7 @@ Bundle-DocURL:
                                         <goal>install</goal>
                                     </goals>
                                     <configuration>
-                                        <targetURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</targetURL>
+                                        <serviceURL>http://${aem.host}:${aem.port}/crx/packmgr/service</serviceURL>
                                     </configuration>
                                 </execution>
                             </executions>
@@ -587,8 +586,8 @@ Bundle-DocURL:
                             </executions>
                         </plugin>
                         <plugin>
-                            <groupId>com.day.jcr.vault</groupId>
-                            <artifactId>content-package-maven-plugin</artifactId>
+                            <groupId>io.wcm.maven.plugins</groupId>
+                            <artifactId>wcmio-content-package-maven-plugin</artifactId>
                             <executions>
                                 <execution>
                                     <id>install-package-publish</id>
@@ -596,7 +595,7 @@ Bundle-DocURL:
                                         <goal>install</goal>
                                     </goals>
                                     <configuration>
-                                        <targetURL>http://${aem.publish.host}:${aem.publish.port}/crx/packmgr/service.jsp</targetURL>
+                                        <serviceURL>http://${aem.publish.host}:${aem.publish.port}/crx/packmgr/service</serviceURL>
                                     </configuration>
                                 </execution>
                             </executions>
