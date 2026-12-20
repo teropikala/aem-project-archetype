@@ -157,6 +157,11 @@
                             <artifactId>plexus-utils</artifactId>
                             <version>4.0.3</version>
                         </dependency>
+                    <dependency>
+                        <groupId>io.airlift</groupId>
+                        <artifactId>aircompressor</artifactId>
+                        <version>2.0.3</version>
+                    </dependency>
                     </dependencies>
                     <configuration>
                         <tarLongFileMode>posix</tarLongFileMode>
@@ -274,6 +279,41 @@ Bundle-DocURL:
                             <artifactId>scriptingbundle-maven-plugin</artifactId>
                             <version>0.5.0</version>
                         </dependency>
+                    <dependency>
+                        <groupId>org.apache.maven.shared</groupId>
+                        <artifactId>maven-shared-utils</artifactId>
+                        <version>3.3.3</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>com.google.guava</groupId>
+                        <artifactId>guava</artifactId>
+                        <version>33.7.2-android</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>commons-io</groupId>
+                        <artifactId>commons-io</artifactId>
+                        <version>2.14.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.commons</groupId>
+                        <artifactId>commons-lang3</artifactId>
+                        <version>3.18.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>com.fasterxml.woodstox</groupId>
+                        <artifactId>woodstox-core</artifactId>
+                        <version>6.4.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.jackrabbit</groupId>
+                        <artifactId>jackrabbit-spi-commons</artifactId>
+                        <version>2.22.1</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.jackrabbit</groupId>
+                        <artifactId>jackrabbit-jcr-commons</artifactId>
+                        <version>2.22.2</version>
+                    </dependency>
                     </dependencies>
                 </plugin>
                 <plugin>
@@ -355,6 +395,21 @@ Bundle-DocURL:
                                 <artifactId>plexus-utils</artifactId>
                                 <version>3.6.1</version>
                             </dependency>
+                    <dependency>
+                        <groupId>com.google.guava</groupId>
+                        <artifactId>guava</artifactId>
+                        <version>33.7.2-android</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>commons-io</groupId>
+                        <artifactId>commons-io</artifactId>
+                        <version>2.14.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.commons</groupId>
+                        <artifactId>commons-lang3</artifactId>
+                        <version>3.18.0</version>
+                    </dependency>
                     </dependencies>
                     <configuration>
                         <failOnWarnings>true</failOnWarnings>
@@ -393,6 +448,36 @@ Bundle-DocURL:
                             <artifactId>aem-nodetypes</artifactId>
                             <version>6.5.7.0</version>
                         </dependency>
+                    <dependency>
+                        <groupId>commons-io</groupId>
+                        <artifactId>commons-io</artifactId>
+                        <version>2.14.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.jackrabbit</groupId>
+                        <artifactId>jackrabbit-spi-commons</artifactId>
+                        <version>2.22.1</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.commons</groupId>
+                        <artifactId>commons-compress</artifactId>
+                        <version>1.26.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.commons</groupId>
+                        <artifactId>commons-lang3</artifactId>
+                        <version>3.18.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.jackrabbit</groupId>
+                        <artifactId>jackrabbit-jcr-commons</artifactId>
+                        <version>2.22.2</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.iq80.snappy</groupId>
+                        <artifactId>snappy</artifactId>
+                        <version>0.5</version>
+                    </dependency>
                     </dependencies>
                 </plugin>
                 <!-- AEM Analyser Plugin -->
@@ -416,6 +501,11 @@ Bundle-DocURL:
                             <artifactId>jackson-annotations</artifactId>
                             <version>2.18.4</version>
                         </dependency>
+                    <dependency>
+                        <groupId>org.apache.jackrabbit</groupId>
+                        <artifactId>jackrabbit-jcr-commons</artifactId>
+                        <version>2.22.2</version>
+                    </dependency>
                     </dependencies>
                     <extensions>true</extensions>
                 </plugin>
@@ -480,6 +570,16 @@ Bundle-DocURL:
                             <artifactId>dom4j</artifactId>
                             <version>2.1.4</version>
                         </dependency>
+                    <dependency>
+                        <groupId>com.google.guava</groupId>
+                        <artifactId>guava</artifactId>
+                        <version>33.7.2-android</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.iq80.snappy</groupId>
+                        <artifactId>snappy</artifactId>
+                        <version>0.5</version>
+                    </dependency>
                     </dependencies>
                     <configuration>
                         <targetURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</targetURL>
@@ -1030,6 +1130,12 @@ Bundle-DocURL:
             #end
 #end
 
+            <!-- jackson-core 2.13.4 reaches the build through core.wcm.components.examples.ui.config (zip). Pin the fixed line. -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>2.21.7</version>
+            </dependency>
             <!-- Testing -->
             <!-- Sling and Jackrabbit Vault pull commons-collections4 4.1, which lacks SetUtils.unmodifiableSet used by the AEM mocks -->
             <dependency>
