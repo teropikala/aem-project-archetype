@@ -422,6 +422,11 @@ Bundle-DocURL:
                             <version>6.6.0</version>
                         </dependency>
                         <dependency>
+                            <groupId>org.codehaus.plexus</groupId>
+                            <artifactId>plexus-archiver</artifactId>
+                            <version>4.8.0</version>
+                        </dependency>
+                        <dependency>
                             <groupId>com.google.code.findbugs</groupId>
                             <artifactId>findbugs</artifactId>
                             <version>3.0.1</version>
