@@ -148,6 +148,13 @@ Import-Package: javax.annotation;version=0.0.0,*
                 <artifactId>org.apache.sling.api</artifactId>
                 <version>2.25.4</version>
             </dependency>
+            <!-- Sling XSS 2.4.x brings johnzon-core 2.0.2 (jakarta JSON). aem-mock's older johnzon 1.2.8 (javax) wins
+                 on the test classpath and fails with a VerifyError when the JSON provider is initialised. -->
+            <dependency>
+                <groupId>org.apache.johnzon</groupId>
+                <artifactId>johnzon-core</artifactId>
+                <version>2.0.2</version>
+            </dependency>
             <dependency>
                 <groupId>xerces</groupId>
                 <artifactId>xercesImpl</artifactId>
