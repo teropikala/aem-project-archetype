@@ -228,6 +228,10 @@
             <plugin>
                 <groupId>com.adobe.aem</groupId>
                 <artifactId>aemanalyser-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Without this the analyser picks the newest aem-sdk-api on the repository, not the project's SDK -->
+                    <sdkVersion>${aem.sdk.api}</sdkVersion>
+                </configuration>
                 <executions>
                     <execution>
                         <id>aem-analyser</id>
